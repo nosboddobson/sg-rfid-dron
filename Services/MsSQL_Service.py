@@ -6,6 +6,7 @@ import json
 import logging
 from dotenv import load_dotenv
 from Services import LogService  # Assuming these modules are already defined
+from Services import PatioConfig
 import warnings
 
 # Suprimir advertencias de pandas sobre SQLAlchemy
@@ -795,6 +796,7 @@ def predict_inventory_zone(id_inventario):
         
         if df_filename is None or len(df_filename) == 0:
             return {
+                'patio': None,
                 'zone': None,
                 'confidence': 0,
                 'breakdown': {},
@@ -810,6 +812,7 @@ def predict_inventory_zone(id_inventario):
             logging.error(f"[PREDICT] ID {id_inventario}: Dron_Folder no configurado")
             close_connection(conn)
             return {
+                'patio': None,
                 'zone': None,
                 'confidence': 0,
                 'breakdown': {},
@@ -823,6 +826,7 @@ def predict_inventory_zone(id_inventario):
             logging.error(f"[PREDICT] ID {id_inventario}: Archivo no encontrado {file_path}")
             close_connection(conn)
             return {
+                'patio': None,
                 'zone': None,
                 'confidence': 0,
                 'breakdown': {},
@@ -837,6 +841,7 @@ def predict_inventory_zone(id_inventario):
             logging.error(f"[PREDICT] ID {id_inventario}: Error leyendo CSV {filename}: {str(e)}", exc_info=True)
             close_connection(conn)
             return {
+                'patio': None,
                 'zone': None,
                 'confidence': 0,
                 'breakdown': {},
@@ -848,6 +853,7 @@ def predict_inventory_zone(id_inventario):
         if 'EPC' not in df_file.columns:
             close_connection(conn)
             return {
+                'patio': None,
                 'zone': None,
                 'confidence': 0,
                 'breakdown': {},
@@ -872,6 +878,7 @@ def predict_inventory_zone(id_inventario):
         if not epcs_from_file:
             close_connection(conn)
             return {
+                'patio': None,
                 'zone': None,
                 'confidence': 0,
                 'breakdown': {},
@@ -882,15 +889,20 @@ def predict_inventory_zone(id_inventario):
         # Paso 4: OPTIMIZACIÓN - Buscar todos los EPCs de una sola vez (1 query en lugar de N queries)
         # Anterior: For loop hacía 1 query por EPC = extremadamente lento si hay 300+ EPCs
         # Nuevo: Una sola query con IN clause = muy rápido
+        #
+        # IMPORTANTE (multi-patio): un mismo EPC puede haber sido contado en Patio 2 y en
+        # Patio 3. Para no contaminar la predicción, se trae también la ubicación física
+        # (Elementos_JDE.Ubicacion, ej. 'P02002003') y se agrupa por patio antes de votar.
         
         zone_counts = {}
         found_count = 0
+        patio_counts = {}   # {2: n, 3: n}
         
         # Crear placeholders para SQL: ? por cada EPC
         placeholders = ','.join(['?' for _ in epcs_from_file])
         
         sql_find_all_epcs = f'''
-            SELECT ej.EPC, ij.Ubicacion 
+            SELECT ej.EPC, ij.Ubicacion AS Zona_Conteo, ej.Ubicacion AS Ubicacion_Fisica
             FROM Elementos_JDE ej
             JOIN Inventarios_JDE ij ON ej.ID_Inventario = ij.ID
             WHERE ej.EPC IN ({placeholders})
@@ -901,13 +913,18 @@ def predict_inventory_zone(id_inventario):
             
             if df_epc_locations is not None and len(df_epc_locations) > 0:
                 for idx, row in df_epc_locations.iterrows():
-                    ubicacion = row['Ubicacion']
-                    zone_counts[ubicacion] = zone_counts.get(ubicacion, 0) + 1
+                    ubicacion_fisica = row['Ubicacion_Fisica']
+                    patio = PatioConfig.patio_desde_ubicacion_fisica(ubicacion_fisica)
+                    if patio is None:
+                        # Ubicación no reconocida: se ignora para no ensuciar la predicción
+                        continue
+                    patio_counts[patio] = patio_counts.get(patio, 0) + 1
                     found_count += 1
         except Exception as e:
             logging.error(f"[PREDICT] ID {id_inventario}: Error en query de EPCs: {str(e)}", exc_info=True)
             close_connection(conn)
             return {
+                'patio': None,
                 'zone': None,
                 'confidence': 0,
                 'breakdown': {},
@@ -915,16 +932,45 @@ def predict_inventory_zone(id_inventario):
                 'error': f'Error querying EPCs: {str(e)}'
             }
         
-        close_connection(conn)
-        
         # Si no se encontraron EPCs en la BD
         if found_count == 0:
+            close_connection(conn)
             return {
+                'patio': None,
                 'zone': None,
                 'confidence': 0,
                 'breakdown': {},
                 'total_elements': len(epcs_from_file),
                 'error': 'No EPCs from file found in Elementos_JDE'
+            }
+        
+        # Paso 4b: Determinar el patio dominante
+        patio_detectado = max(patio_counts.items(), key=lambda x: x[1])[0]
+        patio_total = sum(patio_counts.values())
+        patio_confidence = round(patio_counts[patio_detectado] / patio_total * 100, 2)
+        
+        # Paso 4c: Recalcular zonas SOLO con los EPCs del patio detectado
+        # (evita que un EPC contado en otro patio vote por una zona ajena)
+        for idx, row in df_epc_locations.iterrows():
+            if PatioConfig.patio_desde_ubicacion_fisica(row['Ubicacion_Fisica']) != patio_detectado:
+                continue
+            zona = row['Zona_Conteo']
+            if zona is None:
+                continue
+            zona = str(zona).strip().upper()
+            zone_counts[zona] = zone_counts.get(zona, 0) + 1
+        
+        close_connection(conn)
+        
+        if not zone_counts:
+            return {
+                'patio': patio_detectado,
+                'zone': None,
+                'confidence': 0,
+                'breakdown': {},
+                'total_elements': 0,
+                'patio_confidence': patio_confidence,
+                'error': 'No zone data for detected patio'
             }
         
         # Paso 5: Calcular porcentajes por zona
@@ -940,6 +986,8 @@ def predict_inventory_zone(id_inventario):
         top_percentage = breakdown[top_zone]
         
         # Paso 7: Aplicar reglas de predicción
+        codigo_completo = PatioConfig.codigo_completo(patio_detectado)
+        
         if top_percentage > 60:
             # Zona clara: una zona domina >60%
             predicted_zone = top_zone
@@ -949,8 +997,8 @@ def predict_inventory_zone(id_inventario):
             high_distribution_zones = [z for z, p in breakdown.items() if p >= 20]
             
             if len(high_distribution_zones) >= 2:
-                # Distribución mixta: retornar PT (todas las zonas)
-                predicted_zone = 'PT'
+                # Distribución mixta: retornar el código completo del patio
+                predicted_zone = codigo_completo
                 confidence = None  # No hay confianza en distribución mixta
             else:
                 # Ninguna zona clara, pero tampoco mixta
@@ -958,6 +1006,8 @@ def predict_inventory_zone(id_inventario):
                 confidence = top_percentage if top_percentage >= 20 else 0
         
         return {
+            'patio': patio_detectado,
+            'patio_confidence': patio_confidence,
             'zone': predicted_zone,
             'confidence': confidence,
             'breakdown': breakdown,
@@ -970,6 +1020,7 @@ def predict_inventory_zone(id_inventario):
     except Exception as e:
         logging.error(f"[PREDICT] Unexpected error predicting zone for ID {id_inventario}: {str(e)}", exc_info=True)
         return {
+            'patio': None,
             'zone': None,
             'confidence': 0,
             'breakdown': {},

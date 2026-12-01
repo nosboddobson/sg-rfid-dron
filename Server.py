@@ -30,6 +30,7 @@ from Services import JDService, LogService as SaveExecutions
 from Services import DronService
 from Services import MsSQL_Service as dbService
 from Services import Video_Service 
+from Services import PatioConfig
 import os
 import datetime
 import logging
@@ -217,6 +218,60 @@ def hello_world():
     SaveExecutions.Guardar_Ejecucion_a_csv(start_time, end_time, "test", 200)
     return '¡Prueba de Api Exitosa!'
 
+@app.route('/patios', methods=['GET'])
+def obtener_patios():
+    """
+    Endpoint para obtener la configuración de patios administrados.
+    ---
+    tags:
+      - Configuración
+    responses:
+      200:
+        description: Configuración de patios
+        schema:
+          type: object
+          properties:
+            success:
+              type: boolean
+              example: true
+            patios:
+              type: array
+              items:
+                type: object
+                properties:
+                  numero:
+                    type: integer
+                    example: 2
+                  nombre:
+                    type: string
+                    example: "Patio 2"
+                  zonas:
+                    type: array
+                    items:
+                      type: string
+                    example: ["PF1", "PF2", "PF3", "PF4", "PF5"]
+                  completo:
+                    type: string
+                    example: "PT"
+                  layout:
+                    type: string
+                    example: "PM2_3d_20250226.jpg"
+                  video_habilitado:
+                    type: boolean
+                    example: true
+    """
+    patios = []
+    for numero, cfg in PatioConfig.PATIOS.items():
+        patios.append({
+            'numero': numero,
+            'nombre': cfg['nombre'],
+            'zonas': list(cfg['zonas']),
+            'completo': cfg['completo'],
+            'layout': cfg['layout'],
+            'video_habilitado': cfg['video_habilitado'],
+        })
+    return jsonify({'success': True, 'patios': patios}), 200
+
 @app.route('/inventarios-pendientes', methods=['GET'])
 def obtener_datos_inventarios_pendientes():
     """
@@ -272,7 +327,7 @@ def obtener_datos_inventarios_pendientes():
                     example: 1200
                   predicted_zone:
                     type: string
-                    description: "Zona predicha (PF1, PF2, PF5, PT, o null)"
+                    description: "Zona predicha (PF1..PF5/PT para Patio 2, P30..P35/P3T para Patio 3, o null)"
                     example: "PF2"
                   zone_confidence:
                     type: number
@@ -282,6 +337,14 @@ def obtener_datos_inventarios_pendientes():
                     type: object
                     description: Desglose de porcentajes por zona
                     example: {"PF1": 5.0, "PF2": 83.5, "PF5": 11.5}
+                  patio:
+                    type: integer
+                    description: "Patio detectado (2 o 3). null si no se pudo determinar."
+                    example: 2
+                  patio_confidence:
+                    type: number
+                    description: Porcentaje de confianza de la detección de patio (0-100)
+                    example: 97.5
       500:
         description: Error al obtener datos
     """
@@ -316,6 +379,8 @@ def obtener_datos_inventarios_pendientes():
         time_p2_start = time.time()
         cache_file = os.path.join('cache', 'inventarios_pendientes_cache.json')
         cache_predicciones = {}  # {id: prediction_data}
+        cache_obsoletos = set()  # IDs en caché que requieren recálculo real
+        cache_migrados = 0       # IDs migrados sin consultar BD
         cache_exists = False
         
         if os.path.exists(cache_file):
@@ -325,13 +390,38 @@ def obtener_datos_inventarios_pendientes():
                 
                 # Mapear predicciones en caché por ID para búsqueda rápida
                 for inv in cache_data.get('inventarios', []):
-                    cache_predicciones[inv['ID']] = {
-                        'predicted_zone': inv.get('predicted_zone'),
+                    inv_id = inv.get('ID')
+                    predicted_zone = inv.get('predicted_zone')
+                    
+                    if 'patio' in inv:
+                        patio = inv.get('patio')
+                        patio_confidence = inv.get('patio_confidence')
+                    else:
+                        # MIGRACIÓN SIN COSTO: las entradas antiguas no tienen 'patio',
+                        # pero el código de zona ya cacheado lo determina (PF*/PT -> 2,
+                        # P3*/P3T -> 3). Así no hay que volver a consultar la BD.
+                        patio = PatioConfig.patio_desde_codigo_conteo(predicted_zone)
+                        patio_confidence = None
+                        if patio is not None:
+                            cache_migrados += 1
+                        else:
+                            # Sin zona cacheada no se puede deducir el patio:
+                            # se recalcula una sola vez.
+                            cache_obsoletos.add(inv_id)
+                            continue
+                    
+                    cache_predicciones[inv_id] = {
+                        'predicted_zone': predicted_zone,
                         'zone_confidence': inv.get('zone_confidence'),
-                        'zone_breakdown': inv.get('zone_breakdown', {})
+                        'zone_breakdown': inv.get('zone_breakdown', {}),
+                        'patio': patio,
+                        'patio_confidence': patio_confidence
                     }
                 cache_exists = True
-                logging.info(f"GET /inventarios-pendientes: Loaded {len(cache_predicciones)} cached predictions")
+                logging.info(
+                    f"GET /inventarios-pendientes: Loaded {len(cache_predicciones)} cached predictions "
+                    f"({cache_migrados} migradas sin BD, {len(cache_obsoletos)} a recalcular)"
+                )
             except Exception as e:
                 logging.warning(f"GET /inventarios-pendientes: Error loading cache - {str(e)}")
         time_p2_end = time.time()
@@ -339,7 +429,8 @@ def obtener_datos_inventarios_pendientes():
         # ===== PASO 3: DETECTAR NUEVOS INVENTARIOS =====
         time_p3_start = time.time()
         cache_ids = set(cache_predicciones.keys())
-        nuevos_ids = bd_ids - cache_ids
+        # Recalcular: IDs nuevos + IDs con caché no migrable
+        nuevos_ids = (bd_ids - cache_ids) | (cache_obsoletos & bd_ids)
         desaparecidos_ids = cache_ids - bd_ids
         time_p3_end = time.time()
         
@@ -359,14 +450,18 @@ def obtener_datos_inventarios_pendientes():
                     nuevas_predicciones[id_inventario] = {
                         'predicted_zone': prediction.get('zone'),
                         'zone_confidence': prediction.get('confidence'),
-                        'zone_breakdown': prediction.get('breakdown', {})
+                        'zone_breakdown': prediction.get('breakdown', {}),
+                        'patio': prediction.get('patio'),
+                        'patio_confidence': prediction.get('patio_confidence')
                     }
                 except Exception as e:
                     logging.error(f"GET /inventarios-pendientes: Error predicting zone for ID {id_inventario} - {str(e)}", exc_info=True)
                     nuevas_predicciones[id_inventario] = {
                         'predicted_zone': None,
                         'zone_confidence': 0,
-                        'zone_breakdown': {}
+                        'zone_breakdown': {},
+                        'patio': None,
+                        'patio_confidence': 0
                     }
         time_p4_end = time.time()
         
@@ -383,7 +478,9 @@ def obtener_datos_inventarios_pendientes():
             prediction = predicciones_finales.get(id_inventario, {
                 'predicted_zone': None,
                 'zone_confidence': 0,
-                'zone_breakdown': {}
+                'zone_breakdown': {},
+                'patio': None,
+                'patio_confidence': 0
             })
             
             inventario_data = {
@@ -393,7 +490,9 @@ def obtener_datos_inventarios_pendientes():
                 'Tiempo_Vuelo': int(row['Tiempo_Vuelo']),
                 'predicted_zone': prediction.get('predicted_zone'),
                 'zone_confidence': prediction.get('zone_confidence'),
-                'zone_breakdown': prediction.get('zone_breakdown', {})
+                'zone_breakdown': prediction.get('zone_breakdown', {}),
+                'patio': prediction.get('patio'),
+                'patio_confidence': prediction.get('patio_confidence')
             }
             
             inventarios_con_prediccion.append(inventario_data)
@@ -412,7 +511,9 @@ def obtener_datos_inventarios_pendientes():
         ✓ Returned {len(inventarios_con_prediccion)} inventories""")
         
         # ===== PASO 6: ACTUALIZAR CACHÉ CON NUEVAS PREDICCIONES =====
-        if nuevas_predicciones:
+        # Se persiste el estado completo (caché previa + nuevas predicciones) para que
+        # las próximas cargas de la página no vuelvan a calcular nada.
+        if nuevas_predicciones or cache_migrados:
             try:
                 cache_dir = 'cache'
                 if not os.path.exists(cache_dir):
@@ -427,7 +528,10 @@ def obtener_datos_inventarios_pendientes():
                 with open(cache_file, 'w', encoding='utf-8') as f:
                     json.dump(cache_data, f, indent=2, ensure_ascii=False)
                 
-                logging.info(f"GET /inventarios-pendientes: Cache updated with {len(nuevas_predicciones)} new predictions")
+                logging.info(
+                    f"GET /inventarios-pendientes: Cache updated "
+                    f"({len(nuevas_predicciones)} nuevas, {cache_migrados} migradas)"
+                )
             except Exception as cache_err:
                 logging.warning(f"GET /inventarios-pendientes: Could not update cache - {str(cache_err)}")
         
@@ -544,6 +648,7 @@ def obtener_inventarios_realizados():
 
         inventarios = []
         for _, row in df.iterrows():
+            patio = PatioConfig.patio_desde_codigo_conteo(row['Ubicacion'])
             inventarios.append({
                 'ID': int(row['ID']),
                 'ID_Vuelo': int(row['ID_Vuelo']),
@@ -556,6 +661,7 @@ def obtener_inventarios_realizados():
                 'NumeroConteo': int(row['NumeroConteo']) if row['NumeroConteo'] is not None else None,
                 'Sucursal': row['Sucursal'],
                 'Ubicacion': row['Ubicacion'],
+                'Patio': patio,
                 'TransactionId': row['TransactionId'],
                 'Elementos_Sobrantes': int(row['Elementos_Sobrantes']) if row['Elementos_Sobrantes'] is not None else None,
                 'N_elementos': int(row['N_elementos']) if row['N_elementos'] is not None else None,
@@ -866,8 +972,21 @@ def actualizar_inventario():
 
     logging.info(f"POST /dron/actualizar-inventario: ID={ID}, Sucursal={Sucursal}, Ubicacion={Ubicacion}, Tipo={Tipo_Inventario} | IP={request.remote_addr}")
 
+    # Determinar el patio a partir del código de ubicación recibido.
+    # Si no se puede determinar, se asume Patio 2 (comportamiento histórico).
+    patio = PatioConfig.patio_desde_codigo_conteo(Ubicacion)
+    if patio is None:
+        logging.warning(f"POST /dron/actualizar-inventario: Ubicacion '{Ubicacion}' no reconocida. Se asume Patio 2.")
+        patio = 2
+
     if Tipo_Inventario == "Completo":
-        Ubicacion = "PT"
+        Ubicacion = PatioConfig.codigo_completo(patio)
+        logging.info(f"POST /dron/actualizar-inventario: Tipo Completo -> Ubicacion forzada a '{Ubicacion}' (Patio {patio})")
+
+    # Validar que la ubicación pertenezca al patio (evita enviar PF1 con patio 3, etc.)
+    if PatioConfig.patio_desde_codigo_conteo(Ubicacion) != patio:
+        logging.error(f"POST /dron/actualizar-inventario: Ubicacion '{Ubicacion}' no pertenece al Patio {patio}")
+        return jsonify({'error': f"Ubicacion '{Ubicacion}' no corresponde al Patio {patio}"}), 400
 
     try:
         # Conectar y limpiar la carpeta compartida de JD.
@@ -908,7 +1027,9 @@ def actualizar_inventario():
                             dbService.insertar_Fecha_Vuelo_Elementos_JED(ID, Inventario_jed_id)
 
                             elementos_jed_df = dbService.Exportar_Elementos_JED_a_df(Inventario_jed_id)
-                            if elementos_jed_df is not None:
+                            if not PatioConfig.video_habilitado(patio):
+                                logging.info(f"POST /dron/actualizar-inventario: Video deshabilitado para Patio {patio}. Se omite generación.")
+                            elif elementos_jed_df is not None:
                                 logging.info(f"POST /dron/actualizar-inventario: Generando video 3D para Inventario_jed_id={Inventario_jed_id} ({len(elementos_jed_df)} elementos)")
                                 ruta_video = Video_Service.create_dron_video_3d(elementos_jed_df, Inventario_jed_id)
                                 if ruta_video is not None:

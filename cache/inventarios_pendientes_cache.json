@@ -1,20 +1,803 @@
 {
-  "timestamp": "2026-03-30T17:18:24.390790",
-  "count": 43,
+  "timestamp": "2026-12-01T16:13:34.787337",
+  "count": 97,
   "inventarios": [
     {
-      "ID": 1642,
-      "Fecha_Vuelo": "2026-03-30 12:54:09",
-      "N_Elementos": 318,
-      "Tiempo_Vuelo": 571,
-      "predicted_zone": "PF1",
-      "zone_confidence": 86.37,
+      "ID": 1776,
+      "Fecha_Vuelo": "2026-11-29 18:29:38",
+      "N_Elementos": 7,
+      "Tiempo_Vuelo": 179,
+      "predicted_zone": "PT",
+      "zone_confidence": 76.92,
       "zone_breakdown": {
-        "PF1": 86.37,
-        "PT": 10.57,
-        "PF5": 2.31,
-        "PF2": 0.75
-      }
+        "PT": 76.92,
+        "PF3": 15.38,
+        "PF1": 7.69
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1771,
+      "Fecha_Vuelo": "2026-11-28 10:22:31",
+      "N_Elementos": 407,
+      "Tiempo_Vuelo": 1061,
+      "predicted_zone": "PT",
+      "zone_confidence": null,
+      "zone_breakdown": {
+        "PF2": 57.84,
+        "PT": 36.42,
+        "PF1": 3.34,
+        "PF3": 2.03,
+        "PF5": 0.22,
+        "PF4": 0.16
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1770,
+      "Fecha_Vuelo": "2026-11-28 10:02:17",
+      "N_Elementos": 25,
+      "Tiempo_Vuelo": 1008,
+      "predicted_zone": "PT",
+      "zone_confidence": 92.86,
+      "zone_breakdown": {
+        "PT": 92.86,
+        "PF3": 7.14
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1769,
+      "Fecha_Vuelo": "2026-11-27 10:20:39",
+      "N_Elementos": 11,
+      "Tiempo_Vuelo": 8,
+      "predicted_zone": "PT",
+      "zone_confidence": 80.0,
+      "zone_breakdown": {
+        "PT": 80.0,
+        "PF1": 20.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1767,
+      "Fecha_Vuelo": "2026-11-26 17:04:59",
+      "N_Elementos": 8,
+      "Tiempo_Vuelo": 119,
+      "predicted_zone": "PT",
+      "zone_confidence": null,
+      "zone_breakdown": {
+        "PF1": 40.0,
+        "PT": 40.0,
+        "PF3": 20.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1763,
+      "Fecha_Vuelo": "2026-11-22 18:55:14",
+      "N_Elementos": 354,
+      "Tiempo_Vuelo": 1162,
+      "predicted_zone": "PF1",
+      "zone_confidence": 93.35,
+      "zone_breakdown": {
+        "PF1": 93.35,
+        "PT": 4.37,
+        "PF2": 1.26,
+        "PF5": 1.02
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1762,
+      "Fecha_Vuelo": "2026-11-22 18:37:53",
+      "N_Elementos": 11,
+      "Tiempo_Vuelo": 731,
+      "predicted_zone": "PT",
+      "zone_confidence": null,
+      "zone_breakdown": {
+        "PF3": 60.0,
+        "PF1": 40.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1760,
+      "Fecha_Vuelo": "2026-11-22 15:13:27",
+      "N_Elementos": 17,
+      "Tiempo_Vuelo": 480,
+      "predicted_zone": "PF5",
+      "zone_confidence": 89.58,
+      "zone_breakdown": {
+        "PF5": 89.58,
+        "PF1": 6.25,
+        "PT": 2.08,
+        "PF3": 2.08
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1758,
+      "Fecha_Vuelo": "2026-11-22 14:42:03",
+      "N_Elementos": 9,
+      "Tiempo_Vuelo": 137,
+      "predicted_zone": "PF3",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF3": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1756,
+      "Fecha_Vuelo": "2026-11-12 11:24:22",
+      "N_Elementos": 9,
+      "Tiempo_Vuelo": 6,
+      "predicted_zone": "PF3",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF3": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1754,
+      "Fecha_Vuelo": "2026-11-12 11:06:45",
+      "N_Elementos": 310,
+      "Tiempo_Vuelo": 1038,
+      "predicted_zone": "PF5",
+      "zone_confidence": 77.25,
+      "zone_breakdown": {
+        "PF5": 77.25,
+        "PT": 11.65,
+        "PF4": 6.96,
+        "PF1": 2.66,
+        "PF3": 1.38,
+        "PF2": 0.11
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1751,
+      "Fecha_Vuelo": "2026-11-09 11:32:40",
+      "N_Elementos": 332,
+      "Tiempo_Vuelo": 908,
+      "predicted_zone": "PF5",
+      "zone_confidence": 76.62,
+      "zone_breakdown": {
+        "PF5": 76.62,
+        "PT": 12.39,
+        "PF4": 6.69,
+        "PF1": 2.76,
+        "PF3": 1.44,
+        "PF2": 0.1
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1750,
+      "Fecha_Vuelo": "2026-11-09 11:12:08",
+      "N_Elementos": 7,
+      "Tiempo_Vuelo": 692,
+      "predicted_zone": "PF1",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF1": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1748,
+      "Fecha_Vuelo": "2026-11-08 16:35:00",
+      "N_Elementos": 10,
+      "Tiempo_Vuelo": 100,
+      "predicted_zone": "PF1",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF1": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1746,
+      "Fecha_Vuelo": "2026-11-08 15:14:51",
+      "N_Elementos": 10,
+      "Tiempo_Vuelo": 3077,
+      "predicted_zone": null,
+      "zone_confidence": 0,
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1745,
+      "Fecha_Vuelo": "2026-11-07 18:54:41",
+      "N_Elementos": 9,
+      "Tiempo_Vuelo": 14,
+      "predicted_zone": "PF1",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF1": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1744,
+      "Fecha_Vuelo": "2026-11-07 18:31:40",
+      "N_Elementos": 643,
+      "Tiempo_Vuelo": 1304,
+      "predicted_zone": "PF4",
+      "zone_confidence": 78.76,
+      "zone_breakdown": {
+        "PF4": 78.76,
+        "PT": 14.31,
+        "PF3": 3.57,
+        "PF5": 2.52,
+        "PF1": 0.55,
+        "PF2": 0.29
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1743,
+      "Fecha_Vuelo": "2026-11-07 17:13:15",
+      "N_Elementos": 11,
+      "Tiempo_Vuelo": 4454,
+      "predicted_zone": "PF1",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF1": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1741,
+      "Fecha_Vuelo": "2026-11-06 18:35:15",
+      "N_Elementos": 6,
+      "Tiempo_Vuelo": 511,
+      "predicted_zone": "PF1",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF1": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1737,
+      "Fecha_Vuelo": "2026-11-06 17:32:18",
+      "N_Elementos": 386,
+      "Tiempo_Vuelo": 563,
+      "predicted_zone": "PF4",
+      "zone_confidence": 74.75,
+      "zone_breakdown": {
+        "PF4": 74.75,
+        "PF5": 15.03,
+        "PT": 7.93,
+        "PF3": 1.6,
+        "PF1": 0.5,
+        "PF2": 0.18
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1736,
+      "Fecha_Vuelo": "2026-11-06 17:32:18",
+      "N_Elementos": 386,
+      "Tiempo_Vuelo": 563,
+      "predicted_zone": "PF4",
+      "zone_confidence": 74.75,
+      "zone_breakdown": {
+        "PF4": 74.75,
+        "PF5": 15.03,
+        "PT": 7.93,
+        "PF3": 1.6,
+        "PF1": 0.5,
+        "PF2": 0.18
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1729,
+      "Fecha_Vuelo": "2026-10-26 15:15:42",
+      "N_Elementos": 21,
+      "Tiempo_Vuelo": 1059,
+      "predicted_zone": "PF5",
+      "zone_confidence": 89.41,
+      "zone_breakdown": {
+        "PF5": 89.41,
+        "PF1": 5.92,
+        "PF2": 2.18,
+        "PT": 1.87,
+        "PF4": 0.62
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1724,
+      "Fecha_Vuelo": "2026-10-26 12:55:56",
+      "N_Elementos": 18,
+      "Tiempo_Vuelo": 1238,
+      "predicted_zone": "PF5",
+      "zone_confidence": 90.33,
+      "zone_breakdown": {
+        "PF5": 90.33,
+        "PF1": 5.95,
+        "PT": 1.86,
+        "PF2": 1.12,
+        "PF4": 0.74
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1722,
+      "Fecha_Vuelo": "2026-10-26 12:15:55",
+      "N_Elementos": 2,
+      "Tiempo_Vuelo": 0,
+      "predicted_zone": "PF2",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF2": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1721,
+      "Fecha_Vuelo": "2026-10-23 14:30:09",
+      "N_Elementos": 19,
+      "Tiempo_Vuelo": 3739,
+      "predicted_zone": "PF5",
+      "zone_confidence": 90.54,
+      "zone_breakdown": {
+        "PF5": 90.54,
+        "PF1": 5.99,
+        "PT": 1.89,
+        "PF2": 0.95,
+        "PF4": 0.63
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1719,
+      "Fecha_Vuelo": "2026-10-20 12:44:09",
+      "N_Elementos": 2,
+      "Tiempo_Vuelo": 0,
+      "predicted_zone": "PF1",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF1": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1717,
+      "Fecha_Vuelo": "2026-10-20 11:57:35",
+      "N_Elementos": 13,
+      "Tiempo_Vuelo": 1,
+      "predicted_zone": "PF5",
+      "zone_confidence": 89.97,
+      "zone_breakdown": {
+        "PF5": 89.97,
+        "PF1": 7.52,
+        "PT": 1.88,
+        "PF4": 0.63
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1716,
+      "Fecha_Vuelo": "2026-10-20 11:46:11",
+      "N_Elementos": 16,
+      "Tiempo_Vuelo": 586,
+      "predicted_zone": "PF5",
+      "zone_confidence": 89.97,
+      "zone_breakdown": {
+        "PF5": 89.97,
+        "PF1": 7.52,
+        "PT": 1.88,
+        "PF4": 0.63
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1715,
+      "Fecha_Vuelo": "2026-10-20 11:43:56",
+      "N_Elementos": 14,
+      "Tiempo_Vuelo": 109,
+      "predicted_zone": "PF5",
+      "zone_confidence": 90.82,
+      "zone_breakdown": {
+        "PF5": 90.82,
+        "PF1": 6.65,
+        "PT": 1.9,
+        "PF4": 0.63
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1714,
+      "Fecha_Vuelo": "2026-10-20 10:47:21",
+      "N_Elementos": 16,
+      "Tiempo_Vuelo": 7,
+      "predicted_zone": "PF5",
+      "zone_confidence": 90.82,
+      "zone_breakdown": {
+        "PF5": 90.82,
+        "PF1": 6.65,
+        "PT": 1.9,
+        "PF4": 0.63
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1708,
+      "Fecha_Vuelo": "2026-10-14 12:32:38",
+      "N_Elementos": 431,
+      "Tiempo_Vuelo": 992,
+      "predicted_zone": "PF1",
+      "zone_confidence": 76.71,
+      "zone_breakdown": {
+        "PF1": 76.71,
+        "PF2": 14.97,
+        "PT": 6.86,
+        "PF5": 1.47
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1707,
+      "Fecha_Vuelo": "2026-10-14 12:19:55",
+      "N_Elementos": 1,
+      "Tiempo_Vuelo": 0,
+      "predicted_zone": "PF5",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF5": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1705,
+      "Fecha_Vuelo": "2026-10-09 18:31:46",
+      "N_Elementos": 14,
+      "Tiempo_Vuelo": 7,
+      "predicted_zone": "PF5",
+      "zone_confidence": 91.4,
+      "zone_breakdown": {
+        "PF5": 91.4,
+        "PF1": 6.05,
+        "PT": 1.91,
+        "PF4": 0.64
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1703,
+      "Fecha_Vuelo": "2026-10-09 14:25:28",
+      "N_Elementos": 1,
+      "Tiempo_Vuelo": 0,
+      "predicted_zone": null,
+      "zone_confidence": 0,
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1693,
+      "Fecha_Vuelo": "2026-09-29 11:04:46",
+      "N_Elementos": 57,
+      "Tiempo_Vuelo": 1008,
+      "predicted_zone": "PT",
+      "zone_confidence": null,
+      "zone_breakdown": {
+        "PT": 56.34,
+        "PF1": 36.62,
+        "PF4": 7.04
+      },
+      "patio": 2,
+      "patio_confidence": 100.0
+    },
+    {
+      "ID": 1691,
+      "Fecha_Vuelo": "2026-09-28 17:16:19",
+      "N_Elementos": 85,
+      "Tiempo_Vuelo": 6065,
+      "predicted_zone": "PT",
+      "zone_confidence": null,
+      "zone_breakdown": {
+        "PT": 55.56,
+        "PF1": 34.26,
+        "PF4": 4.17,
+        "PF3": 3.7,
+        "PF2": 2.31
+      },
+      "patio": 2,
+      "patio_confidence": 100.0
+    },
+    {
+      "ID": 1685,
+      "Fecha_Vuelo": "2026-09-27 11:49:24",
+      "N_Elementos": 1,
+      "Tiempo_Vuelo": 0,
+      "predicted_zone": "PF4",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF4": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": 100.0
+    },
+    {
+      "ID": 1684,
+      "Fecha_Vuelo": "2026-09-27 11:28:58",
+      "N_Elementos": 89,
+      "Tiempo_Vuelo": 1080,
+      "predicted_zone": "PT",
+      "zone_confidence": null,
+      "zone_breakdown": {
+        "PT": 42.31,
+        "PF4": 28.92,
+        "PF1": 14.1,
+        "PF5": 7.55,
+        "PF2": 5.7,
+        "PF3": 1.42
+      },
+      "patio": 2,
+      "patio_confidence": 100.0
+    },
+    {
+      "ID": 1683,
+      "Fecha_Vuelo": "2026-09-26 18:02:17",
+      "N_Elementos": 45,
+      "Tiempo_Vuelo": 9,
+      "predicted_zone": "PT",
+      "zone_confidence": null,
+      "zone_breakdown": {
+        "PF5": 32.99,
+        "PT": 30.93,
+        "PF4": 27.84,
+        "PF1": 6.19,
+        "PF2": 1.03,
+        "PF3": 1.03
+      },
+      "patio": 2,
+      "patio_confidence": 100.0
+    },
+    {
+      "ID": 1681,
+      "Fecha_Vuelo": "2026-09-26 17:20:56",
+      "N_Elementos": 65,
+      "Tiempo_Vuelo": 1064,
+      "predicted_zone": "PT",
+      "zone_confidence": null,
+      "zone_breakdown": {
+        "PF4": 54.69,
+        "PT": 23.44,
+        "PF5": 21.88
+      },
+      "patio": 2,
+      "patio_confidence": 100.0
+    },
+    {
+      "ID": 1671,
+      "Fecha_Vuelo": "2026-09-21 09:24:07",
+      "N_Elementos": 28,
+      "Tiempo_Vuelo": 66,
+      "predicted_zone": "PF5",
+      "zone_confidence": 88.64,
+      "zone_breakdown": {
+        "PF5": 88.64,
+        "PF4": 4.32,
+        "PF1": 4.16,
+        "PT": 2.88
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1668,
+      "Fecha_Vuelo": "2026-08-11 09:41:28",
+      "N_Elementos": 102,
+      "Tiempo_Vuelo": 82,
+      "predicted_zone": null,
+      "zone_confidence": 0,
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1667,
+      "Fecha_Vuelo": "2026-09-10 19:28:38",
+      "N_Elementos": 1,
+      "Tiempo_Vuelo": 0,
+      "predicted_zone": null,
+      "zone_confidence": 0,
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1664,
+      "Fecha_Vuelo": "2026-09-10 19:00:47",
+      "N_Elementos": 1,
+      "Tiempo_Vuelo": 0,
+      "predicted_zone": null,
+      "zone_confidence": 0,
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1663,
+      "Fecha_Vuelo": "2026-09-10 17:02:16",
+      "N_Elementos": 2,
+      "Tiempo_Vuelo": 0,
+      "predicted_zone": null,
+      "zone_confidence": 0,
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1660,
+      "Fecha_Vuelo": "2026-06-29 18:30:54",
+      "N_Elementos": 181,
+      "Tiempo_Vuelo": 213,
+      "predicted_zone": null,
+      "zone_confidence": 0,
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1659,
+      "Fecha_Vuelo": "2026-08-11 09:19:39",
+      "N_Elementos": 232,
+      "Tiempo_Vuelo": 781,
+      "predicted_zone": "PF5",
+      "zone_confidence": 78.09,
+      "zone_breakdown": {
+        "PF5": 78.09,
+        "PT": 13.51,
+        "PF1": 4.0,
+        "PF4": 3.61,
+        "PF3": 0.7,
+        "PF2": 0.08
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1658,
+      "Fecha_Vuelo": "2026-08-11 09:39:11",
+      "N_Elementos": 84,
+      "Tiempo_Vuelo": 32,
+      "predicted_zone": null,
+      "zone_confidence": 0,
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1657,
+      "Fecha_Vuelo": "2026-08-11 09:32:45",
+      "N_Elementos": 155,
+      "Tiempo_Vuelo": 369,
+      "predicted_zone": null,
+      "zone_confidence": 0,
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1656,
+      "Fecha_Vuelo": "2026-06-29 18:29:22",
+      "N_Elementos": 6,
+      "Tiempo_Vuelo": 99,
+      "predicted_zone": "PF5",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF5": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1655,
+      "Fecha_Vuelo": "2026-06-29 18:29:22",
+      "N_Elementos": 6,
+      "Tiempo_Vuelo": 99,
+      "predicted_zone": "PF5",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF5": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1653,
+      "Fecha_Vuelo": "2026-06-29 12:52:37",
+      "N_Elementos": 3,
+      "Tiempo_Vuelo": 12,
+      "predicted_zone": "PF5",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF5": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1646,
+      "Fecha_Vuelo": "2026-06-16 14:12:36",
+      "N_Elementos": 20,
+      "Tiempo_Vuelo": 121,
+      "predicted_zone": "PT",
+      "zone_confidence": null,
+      "zone_breakdown": {
+        "PF5": 54.41,
+        "PF4": 35.63,
+        "PT": 6.32,
+        "PF1": 3.64
+      },
+      "patio": 2,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1644,
+      "Fecha_Vuelo": "2026-03-30 18:17:16",
+      "N_Elementos": 122,
+      "Tiempo_Vuelo": 83,
+      "predicted_zone": null,
+      "zone_confidence": 0,
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
+    },
+    {
+      "ID": 1643,
+      "Fecha_Vuelo": "2026-03-30 13:05:15",
+      "N_Elementos": 387,
+      "Tiempo_Vuelo": 18723,
+      "predicted_zone": "PF1",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF1": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1641,
@@ -26,7 +809,9 @@
       "zone_breakdown": {
         "PF1": 66.67,
         "PF2": 33.33
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1639,
@@ -40,7 +825,9 @@
         "PT": 11.01,
         "PF5": 2.44,
         "PF2": 0.41
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1635,
@@ -52,34 +839,51 @@
       "zone_breakdown": {
         "PF2": 50.0,
         "PF1": 50.0
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1631,
       "Fecha_Vuelo": "2026-03-27 12:08:18",
       "N_Elementos": 57,
       "Tiempo_Vuelo": 975,
-      "predicted_zone": null,
-      "zone_confidence": 0,
-      "zone_breakdown": {}
+      "predicted_zone": "PF1",
+      "zone_confidence": 93.75,
+      "zone_breakdown": {
+        "PF1": 93.75,
+        "PT": 6.25
+      },
+      "patio": 2,
+      "patio_confidence": 100.0
     },
     {
       "ID": 1629,
       "Fecha_Vuelo": "2026-03-25 19:00:32",
       "N_Elementos": 51,
       "Tiempo_Vuelo": 738,
-      "predicted_zone": null,
-      "zone_confidence": 0,
-      "zone_breakdown": {}
+      "predicted_zone": "PF1",
+      "zone_confidence": 94.91,
+      "zone_breakdown": {
+        "PF1": 94.91,
+        "PT": 5.09
+      },
+      "patio": 2,
+      "patio_confidence": 100.0
     },
     {
       "ID": 1627,
       "Fecha_Vuelo": "2026-03-25 17:53:13",
       "N_Elementos": 49,
       "Tiempo_Vuelo": 914,
-      "predicted_zone": null,
-      "zone_confidence": 0,
-      "zone_breakdown": {}
+      "predicted_zone": "PF1",
+      "zone_confidence": 98.04,
+      "zone_breakdown": {
+        "PF1": 98.04,
+        "PT": 1.96
+      },
+      "patio": 2,
+      "patio_confidence": 100.0
     },
     {
       "ID": 1625,
@@ -90,16 +894,22 @@
       "zone_confidence": 100.0,
       "zone_breakdown": {
         "PF2": 100.0
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1623,
       "Fecha_Vuelo": "2026-03-23 09:44:20",
       "N_Elementos": 2,
       "Tiempo_Vuelo": 0,
-      "predicted_zone": null,
-      "zone_confidence": 0,
-      "zone_breakdown": {}
+      "predicted_zone": "PF4",
+      "zone_confidence": 100.0,
+      "zone_breakdown": {
+        "PF4": 100.0
+      },
+      "patio": 2,
+      "patio_confidence": 100.0
     },
     {
       "ID": 1622,
@@ -108,7 +918,9 @@
       "Tiempo_Vuelo": 0,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1615,
@@ -120,7 +932,9 @@
       "zone_breakdown": {
         "PF3": 50.0,
         "PF4": 50.0
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1613,
@@ -131,7 +945,9 @@
       "zone_confidence": 100.0,
       "zone_breakdown": {
         "PF3": 100.0
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1611,
@@ -142,7 +958,9 @@
       "zone_confidence": 100.0,
       "zone_breakdown": {
         "PF3": 100.0
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1609,
@@ -153,7 +971,9 @@
       "zone_confidence": 100.0,
       "zone_breakdown": {
         "PF3": 100.0
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1607,
@@ -164,7 +984,9 @@
       "zone_confidence": 100.0,
       "zone_breakdown": {
         "PF3": 100.0
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1603,
@@ -173,7 +995,9 @@
       "Tiempo_Vuelo": 6081,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1563,
@@ -186,7 +1010,9 @@
         "PF5": 64.71,
         "PT": 29.41,
         "PF2": 5.88
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1562,
@@ -195,7 +1021,9 @@
       "Tiempo_Vuelo": 634,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1561,
@@ -210,7 +1038,9 @@
         "PF2": 2.63,
         "PF1": 1.32,
         "PF4": 0.66
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1560,
@@ -219,7 +1049,9 @@
       "Tiempo_Vuelo": 816,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1542,
@@ -231,7 +1063,9 @@
       "zone_breakdown": {
         "PF3": 83.33,
         "PF2": 16.67
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1539,
@@ -242,7 +1076,9 @@
       "zone_confidence": 100.0,
       "zone_breakdown": {
         "PF4": 100.0
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1537,
@@ -253,7 +1089,9 @@
       "zone_confidence": 100.0,
       "zone_breakdown": {
         "PF4": 100.0
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1506,
@@ -262,7 +1100,9 @@
       "Tiempo_Vuelo": 2718,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1505,
@@ -271,7 +1111,9 @@
       "Tiempo_Vuelo": 977,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1504,
@@ -280,7 +1122,9 @@
       "Tiempo_Vuelo": 5249,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1503,
@@ -291,7 +1135,9 @@
       "zone_confidence": 100.0,
       "zone_breakdown": {
         "PF5": 100.0
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1501,
@@ -300,7 +1146,9 @@
       "Tiempo_Vuelo": 702,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1500,
@@ -316,7 +1164,9 @@
         "PF3": 1.59,
         "PF1": 0.53,
         "PF2": 0.53
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1499,
@@ -325,7 +1175,9 @@
       "Tiempo_Vuelo": 598,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1498,
@@ -334,7 +1186,9 @@
       "Tiempo_Vuelo": 2013,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1497,
@@ -343,7 +1197,9 @@
       "Tiempo_Vuelo": 7926,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1496,
@@ -352,7 +1208,9 @@
       "Tiempo_Vuelo": 338,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1493,
@@ -361,7 +1219,9 @@
       "Tiempo_Vuelo": 322,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1492,
@@ -370,7 +1230,9 @@
       "Tiempo_Vuelo": 1718,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1491,
@@ -384,7 +1246,9 @@
         "PF3": 9.23,
         "PF4": 7.69,
         "PF2": 2.31
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1487,
@@ -395,7 +1259,9 @@
       "zone_confidence": 100.0,
       "zone_breakdown": {
         "PF5": 100.0
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1473,
@@ -404,7 +1270,9 @@
       "Tiempo_Vuelo": 79524,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1472,
@@ -413,7 +1281,9 @@
       "Tiempo_Vuelo": 79524,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1449,
@@ -422,7 +1292,9 @@
       "Tiempo_Vuelo": 79524,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1445,
@@ -431,7 +1303,9 @@
       "Tiempo_Vuelo": 682,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     },
     {
       "ID": 1440,
@@ -446,7 +1320,9 @@
         "PF4": 2.35,
         "PF3": 0.59,
         "PF1": 0.59
-      }
+      },
+      "patio": 2,
+      "patio_confidence": null
     },
     {
       "ID": 1439,
@@ -455,7 +1331,9 @@
       "Tiempo_Vuelo": 8582,
       "predicted_zone": null,
       "zone_confidence": 0,
-      "zone_breakdown": {}
+      "zone_breakdown": {},
+      "patio": null,
+      "patio_confidence": null
     }
   ]
 }
