@@ -10,6 +10,9 @@ Cada patio define:
   - completo       : código de conteo completo del patio
   - nombre         : etiqueta para la UI
   - layout         : imagen del plano usada en la web
+  - ambiente_jd    : sufijo de las variables de entorno de JD a usar.
+                     None = variables base (JD_URL_*, JD_REMOTE_FOLDER).
+                     'QAS' = variables con sufijo _QAS (JD_URL_*_QAS, JD_REMOTE_FOLDER_QAS).
 """
 
 PATIOS = {
@@ -20,6 +23,7 @@ PATIOS = {
         "completo": "PT",
         "layout": "PM2_3d_20250226.jpg",
         "video_habilitado": True,
+        "ambiente_jd": None,   # ambiente base (variables sin sufijo)
     },
     3: {
         "nombre": "Patio 3",
@@ -28,6 +32,7 @@ PATIOS = {
         "completo": "P3T",
         "layout": "Bodega planta Patio 3.png",
         "video_habilitado": False,
+        "ambiente_jd": "QAS",  # Patio 3 opera por ahora contra JD QAS
     },
 }
 
@@ -94,3 +99,47 @@ def video_habilitado(patio):
     """Indica si el patio soporta generación de video 3D."""
     cfg = PATIOS.get(patio)
     return bool(cfg and cfg.get("video_habilitado"))
+
+
+def ambiente_jd(patio):
+    """
+    Retorna el sufijo de ambiente JD del patio (None = ambiente base, 'QAS' = QAS).
+    """
+    cfg = PATIOS.get(patio)
+    return cfg.get("ambiente_jd") if cfg else None
+
+
+def env_jd(patio, nombre_base, default=None):
+    """
+    Resuelve una variable de entorno de JD según el ambiente del patio.
+
+    Si el patio tiene ambiente_jd = 'QAS', busca primero '<nombre_base>_QAS'
+    y, si no existe, cae al nombre base. Si el patio no define ambiente,
+    usa directamente el nombre base.
+
+    Args:
+        patio (int): número de patio (2, 3, ...)
+        nombre_base (str): nombre de la variable sin sufijo (ej. 'JD_URL_GENERACION_CONTEO')
+        default: valor por defecto si no se encuentra ninguna variable
+
+    Returns:
+        str | None
+    """
+    import os
+
+    sufijo = ambiente_jd(patio)
+    if sufijo:
+        valor = os.getenv(f"{nombre_base}_{sufijo}")
+        if valor is not None and str(valor).strip() != "":
+            return str(valor).strip()
+
+    valor = os.getenv(nombre_base)
+    if valor is not None and str(valor).strip() != "":
+        return str(valor).strip()
+
+    return default
+
+
+def carpeta_jd(patio):
+    """Retorna la carpeta compartida de JD correspondiente al ambiente del patio."""
+    return env_jd(patio, "JD_REMOTE_FOLDER")

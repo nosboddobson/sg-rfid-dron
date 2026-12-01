@@ -269,6 +269,7 @@ def obtener_patios():
             'completo': cfg['completo'],
             'layout': cfg['layout'],
             'video_habilitado': cfg['video_habilitado'],
+            'ambiente_jd': cfg.get('ambiente_jd') or 'base',
         })
     return jsonify({'success': True, 'patios': patios}), 200
 
@@ -989,28 +990,30 @@ def actualizar_inventario():
         return jsonify({'error': f"Ubicacion '{Ubicacion}' no corresponde al Patio {patio}"}), 400
 
     try:
-        # Conectar y limpiar la carpeta compartida de JD.
-        logging.info(f"POST /dron/actualizar-inventario: Conectando a carpeta JD: {os.getenv('JD_REMOTE_FOLDER')}")
-        DronService.connect_to_share_folder(os.getenv('JD_REMOTE_FOLDER'), os.getenv('JD_REMOTE_FOLDER_USERNAME'), os.getenv('JD_REMOTE_FOLDER_PASSWORD'))
-        DronService.borrar_archivos_en_carpeta(os.getenv('JD_REMOTE_FOLDER'))
+        # Carpeta compartida de JD segun el ambiente del patio
+        # (Patio 2 -> JD_REMOTE_FOLDER, Patio 3 -> JD_REMOTE_FOLDER_QAS)
+        carpeta_jd = PatioConfig.carpeta_jd(patio)
+        logging.info(f"POST /dron/actualizar-inventario: Patio={patio}, ambiente JD={PatioConfig.ambiente_jd(patio) or 'base'}, carpeta={carpeta_jd}")
+        DronService.connect_to_share_folder(carpeta_jd, os.getenv('JD_REMOTE_FOLDER_USERNAME'), os.getenv('JD_REMOTE_FOLDER_PASSWORD'))
+        DronService.borrar_archivos_en_carpeta(carpeta_jd)
 
         # Generar el conteo en JD Edwards.
-        logging.info(f"POST /dron/actualizar-inventario: Generando conteo JD para Sucursal={Sucursal}, Ubicacion={Ubicacion}")
-        if JDService.Generar_Conteo(Sucursal, Ubicacion) is not None:
+        logging.info(f"POST /dron/actualizar-inventario: Generando conteo JD para Sucursal={Sucursal}, Ubicacion={Ubicacion}, Patio={patio}")
+        if JDService.Generar_Conteo(Sucursal, Ubicacion, patio) is not None:
             logging.info("POST /dron/actualizar-inventario: Conteo JD generado. Esperando archivo (40s)...")
             time.sleep(40)
 
-            if JDService.Archivo_Conteo_Generado_Nuevo(start_time):
+            if JDService.Archivo_Conteo_Generado_Nuevo(start_time, patio):
                 logging.info("POST /dron/actualizar-inventario: Archivo JD detectado. Procesando inventario...")
-                inventario_json, NumeroConteo, TransactionId = DronService.actualizar_estado_inventario(ID)
+                inventario_json, NumeroConteo, TransactionId = DronService.actualizar_estado_inventario(ID, patio)
 
                 if inventario_json:
                     logging.info(f"POST /dron/actualizar-inventario: Inventario procesado. NumeroConteo={NumeroConteo}, TransactionId={TransactionId}")
                     DronService.Guardar_json_como_csv(inventario_json, os.getenv('DRON_FOLDER_RESULTS'), Ubicacion)
 
                     logging.info("POST /dron/actualizar-inventario: Enviando datos de conteo a JD...")
-                    if JDService.Retorno_Datos_Conteo(inventario_json):
-                        JDService.Generar_Reporte_Conteo(NumeroConteo)
+                    if JDService.Retorno_Datos_Conteo(inventario_json, patio):
+                        JDService.Generar_Reporte_Conteo(NumeroConteo, patio)
                         logging.info(f"POST /dron/actualizar-inventario: Reporte JD generado para NumeroConteo={NumeroConteo}")
 
                         end_time = time.time()
@@ -1069,7 +1072,7 @@ def actualizar_inventario():
         SaveExecutions.Guardar_Ejecucion_a_csv(start_time, end_time, "actualizar-inventario", 500)
         return jsonify({'Error General': str(e)}), 500
     finally:
-        DronService.disconnect_from_share_folder(os.getenv('JD_REMOTE_FOLDER'))
+        DronService.disconnect_from_share_folder(PatioConfig.carpeta_jd(patio))
 
 @app.route('/dron/crear-video', methods=['POST'])
 def crear_video():

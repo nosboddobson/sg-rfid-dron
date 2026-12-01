@@ -49,7 +49,7 @@ def Obtener_Ultimo_Archivo_csv(folder,extension="csv"):
 
 
 
-def actualizar_estado_inventario(ID):
+def actualizar_estado_inventario(ID, patio: int = None):
     
     #Ultimo_Archivo_Dron = Obtener_Ultimo_Archivo_csv(os.getenv('Dron_Folder'),"csv" )
    
@@ -63,9 +63,11 @@ def actualizar_estado_inventario(ID):
         Ultimo_Archivo_Dron_data = Ultimo_Archivo_Dron_data.drop_duplicates(subset=['EPC']) # eliminar filas duplicadas
         Ultimo_Archivo_Dron_data['EPC'] = Ultimo_Archivo_Dron_data['EPC'].str.replace(' ', '').str.lower() # llevar todo a minusculas
 
-        #abrimon archivo generado por JD
+        #abrimon archivo generado por JD (carpeta segun ambiente del patio)
         #ruta_Archivo_JD = os.path.join(os.getenv('JD_DRON_FOLDER'), os.getenv('JD_DRON_FILE'))
-        ruta_Archivo_JD = os.path.join(os.getenv('JD_REMOTE_FOLDER'), os.getenv('JD_DRON_FILE'))
+        from Services import PatioConfig
+        carpeta_jd = PatioConfig.carpeta_jd(patio) or os.getenv('JD_REMOTE_FOLDER')
+        ruta_Archivo_JD = os.path.join(carpeta_jd, os.getenv('JD_DRON_FILE'))
         with open(ruta_Archivo_JD, 'r') as f:
             json_entrada = json.load(f)
 

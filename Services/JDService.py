@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 import pandas as pd
 
 from Services import DronService
+from Services import PatioConfig
 #import DronService
 
 
@@ -33,10 +34,12 @@ Response:
 Returns:
 - "OK" if the count generation is successful, None otherwise.
 '''
-def Generar_Conteo (Sucursal: str,Ubicacion: str)  -> Tuple[str, str]:
+def Generar_Conteo (Sucursal: str,Ubicacion: str, patio: int = None)  -> Tuple[str, str]:
 
     #Sucursal Representa la Bodeha para realizar el conteo Mina o Planta
     #Ubicacion cooresponde al rack, estanteria o Patio.
+    #patio: numero de patio (2, 3). Determina el ambiente JD a usar
+    #       (Patio 2 -> ambiente base, Patio 3 -> QAS por ahora).
 
     max_retries=3
 
@@ -46,7 +49,16 @@ def Generar_Conteo (Sucursal: str,Ubicacion: str)  -> Tuple[str, str]:
     # Formatear la fecha y hora en el formato deseado: "año+mes+día+hora+minuto+segundo" + Dron como id de la sesion
     TransactionId = str(ahora.strftime("%Y%m%d%H%M%S") + '_Dron')
 
-    #url = "http://kwjdeais60:99/jderest/v3/orchestrator/ORCH_Generacion_Conteo_Dron"
+    # Resolver URL de JD segun el ambiente del patio
+    if patio is None:
+        patio = PatioConfig.patio_desde_codigo_conteo(Ubicacion)
+    url_generacion = PatioConfig.env_jd(patio, 'JD_URL_GENERACION_CONTEO')
+
+    if not url_generacion:
+        print(f"Error: no hay URL de generacion de conteo configurada para patio {patio}")
+        return None
+
+    print(f"[JD] Generar_Conteo -> patio={patio} ambiente={PatioConfig.ambiente_jd(patio) or 'base'} url={url_generacion}")
 
     payload = json.dumps({
     "TransactionId": TransactionId,
@@ -65,7 +77,7 @@ def Generar_Conteo (Sucursal: str,Ubicacion: str)  -> Tuple[str, str]:
 
     for attempt in range(max_retries):
         try:
-            response = requests.request("POST", os.getenv('JD_URL_GENERACION_CONTEO'), headers=headers, data=payload)
+            response = requests.request("POST", url_generacion, headers=headers, data=payload)
             if response.status_code == 200:
                 # Guardar los valores en variables
                 #respuesta_dict = response.json()
@@ -83,7 +95,7 @@ def Generar_Conteo (Sucursal: str,Ubicacion: str)  -> Tuple[str, str]:
     return None
 
 
-def Retorno_Datos_Conteo (resultado:json):
+def Retorno_Datos_Conteo (resultado:json, patio: int = None):
 
 
     max_retries=5
@@ -95,12 +107,18 @@ def Retorno_Datos_Conteo (resultado:json):
     'Authorization': os.getenv('JD_AUTHORIZATION') ,
     }
 
+    url_retorno = PatioConfig.env_jd(patio, 'JD_URL_RETORNO_CONTEO')
+    if not url_retorno:
+        print(f"Error: no hay URL de retorno de conteo configurada para patio {patio}")
+        return None
+
+    print(f"[JD] Retorno_Datos_Conteo -> patio={patio} ambiente={PatioConfig.ambiente_jd(patio) or 'base'} url={url_retorno}")
 
 
 
     for attempt in range(max_retries):
         try:
-            response = requests.request("POST", os.getenv('JD_URL_RETORNO_CONTEO'), headers=headers, json=payload)
+            response = requests.request("POST", url_retorno, headers=headers, json=payload)
             if response.status_code == 200:
                 # Guardar los valores en variables
                 
@@ -119,7 +137,7 @@ def Retorno_Datos_Conteo (resultado:json):
     return None
 
 
-def Generar_Reporte_Conteo (NumeroConteo:str):
+def Generar_Reporte_Conteo (NumeroConteo:str, patio: int = None):
 
     max_retries=3
 
@@ -133,11 +151,17 @@ def Generar_Reporte_Conteo (NumeroConteo:str):
     'Authorization': os.getenv('JD_AUTHORIZATION') ,
     }
 
+    url_reporte = PatioConfig.env_jd(patio, 'JD_URL_REPORTE_CONTEO')
+    if not url_reporte:
+        print(f"Error: no hay URL de reporte de conteo configurada para patio {patio}")
+        return None
+
     print ("Número de Conteo : " + NumeroConteo )
+    print(f"[JD] Generar_Reporte_Conteo -> patio={patio} ambiente={PatioConfig.ambiente_jd(patio) or 'base'} url={url_reporte}")
 
     for attempt in range(max_retries):
         try:
-            response = requests.request("POST", os.getenv('JD_URL_REPORTE_CONTEO'), headers=headers, json=payload)
+            response = requests.request("POST", url_reporte, headers=headers, json=payload)
                     
             if response.status_code == 200:
                 # Guardar los valores en variables
@@ -162,14 +186,15 @@ def Generar_Reporte_Conteo (NumeroConteo:str):
 
 
 
-def Archivo_Conteo_Generado_Nuevo(start_time:time):
+def Archivo_Conteo_Generado_Nuevo(start_time:time, patio: int = None):
     
     #ruta_Archivo_JD = os.path.join(os.getenv('JD_DRON_FOLDER'), os.getenv('JD_DRON_FILE'))
-    ruta_Archivo_JD = os.path.join(os.getenv('JD_REMOTE_FOLDER'), os.getenv('JD_DRON_FILE'))
+    carpeta = PatioConfig.carpeta_jd(patio)
+    ruta_Archivo_JD = os.path.join(carpeta, os.getenv('JD_DRON_FILE'))
     print (ruta_Archivo_JD)
     
     if not os.path.exists(ruta_Archivo_JD):
-        DronService.connect_to_share_folder(os.getenv('JD_REMOTE_FOLDER'),os.getenv('JD_REMOTE_FOLDER_USERNAME'),os.getenv('JD_REMOTE_FOLDER_PASSWORD'))
+        DronService.connect_to_share_folder(carpeta,os.getenv('JD_REMOTE_FOLDER_USERNAME'),os.getenv('JD_REMOTE_FOLDER_PASSWORD'))
         print ("conectando nuevamente a " +ruta_Archivo_JD)
 
     if os.path.exists(ruta_Archivo_JD):
